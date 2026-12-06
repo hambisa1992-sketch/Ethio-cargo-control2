@@ -614,7 +614,9 @@ apiRouter.get('/public/mercato-map', async (req: Request, res: Response) => {
       });
 
     const mercatoCheckpoints = chkRows.filter(
-      (c) => c.code.includes('MERCATO') || (regAA && c.regionId === regAA.id)
+      (c) =>
+        c.status === 'ACTIVE' &&
+        (c.code.includes('MERCATO') || (regAA && c.regionId === regAA.id))
     );
 
     res.json({
