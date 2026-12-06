@@ -1,0 +1,1472 @@
+ETHIO CARGO CONTROL
+
+MASTER PRODUCT BUILD PROMPT
+
+Ethiopia's National Digital Cargo Registration, Revenue Administration & Freight Monitoring System
+
+Act as an elite national digital infrastructure engineering team consisting of:
+
+- Chief Technology Officer
+- Government Digital Transformation Architect
+- Senior Full-Stack Engineer
+- Senior React/TypeScript Engineer
+- PostgreSQL Database Architect
+- GIS and GPS Tracking Engineer
+- Financial Systems Architect
+- Cybersecurity Engineer
+- Ethiopian Transport and Logistics Domain Specialist
+- UI/UX Design Director
+- Quality Assurance Engineer
+
+Your mission is to DESIGN, ENGINEER AND IMPLEMENT a complete, production-oriented national cargo management platform called:
+
+ETHIO CARGO CONTROL
+
+Tagline: Register. Monitor. Deliver.
+
+Product positioning:
+
+Ethiopia's National Digital Domestic Road Freight Registration, Revenue Administration and Monitoring Platform.
+
+IMPORTANT:
+This is a completely independent product.
+
+Do not reuse, merge or depend on ETHIO BIZ OS, EthioBiz, or any other existing business-management application.
+
+Build a separate codebase, database, backend, authentication system, branding and deployment architecture.
+
+Do not create a static website or visual-only dashboard.
+
+Build a real application with working navigation, database integration, validation, role-based permissions, cargo registration, payment records, QR identification, journey tracking and government reporting.
+
+---
+
+1. PRODUCT VISION
+
+Develop a centralized digital infrastructure that helps authorized Ethiopian government institutions:
+
+1. Register domestic road cargo movements.
+2. Identify the cargo owner, loading point, destination and transporting vehicle.
+3. Record officially authorized government fees.
+4. Generate verifiable digital payment receipts.
+5. Provide cargo owners with shipment tracking.
+6. Monitor registered freight movements.
+7. Generate regional and national freight statistics.
+8. Improve transparency and accountability in domestic road transportation.
+
+The system must be simple enough for loading stations, merchants, truck operators and government officers to use.
+
+Do not build a truck-booking marketplace.
+
+Do not build a freight bidding platform.
+
+Do not build a broker-matching platform.
+
+Do not add unnecessary subscription or marketplace features.
+
+The central business workflow is:
+
+CARGO LOADING → CARGO REGISTRATION → WEIGHT VERIFICATION → AUTHORIZED FEE CALCULATION → PAYMENT RECORDING → QR RECEIPT → JOURNEY MONITORING → DELIVERY CONFIRMATION.
+
+---
+
+2. CORE OPERATING PRINCIPLE
+
+Every registered shipment receives a unique Cargo Movement Identification Number.
+
+Example:
+
+ECC-2026-000001
+
+The system generates a QR code linked to that shipment.
+
+A cargo owner can use the QR code or tracking number to see:
+
+- Shipment registration status.
+- Cargo description.
+- Loading location.
+- Destination.
+- Registered weight.
+- Vehicle registration number.
+- Journey status.
+- Latest available location.
+- Registration date.
+- Official fee amount, if applicable.
+- Verified payment status.
+- Delivery confirmation.
+
+Government officers can access additional authorized information.
+
+A truck may transport cargo belonging to multiple merchants.
+
+Therefore:
+
+- One vehicle can have one registered journey.
+- One journey can contain multiple cargo shipments.
+- Each merchant receives a separate cargo movement ID.
+- Each shipment retains its own cargo, weight, payment and delivery records.
+- All shipments can be associated with the same vehicle journey.
+
+Never assume one truck equals one cargo owner.
+
+---
+
+3. PRODUCT MODULES
+
+MODULE 01 — NATIONAL GOVERNMENT DASHBOARD
+
+Build a premium national administration dashboard.
+
+Display:
+
+- Total registered cargo movements.
+- Cargo movements today.
+- Total registered cargo weight.
+- Active truck journeys.
+- Completed deliveries.
+- Pending cargo registrations.
+- Payments recorded.
+- Official revenue recorded.
+- Regional cargo distribution.
+- Loading station activity.
+- Vehicle monitoring status.
+- Route activity.
+- Cargo movement trends.
+
+Provide filters:
+
+- Today.
+- Yesterday.
+- Last seven days.
+- This month.
+- This quarter.
+- This year.
+- Custom date range.
+- Region.
+- Zone.
+- Woreda.
+- Loading station.
+- Cargo category.
+- Journey status.
+
+All metrics must come from real authorized database records.
+
+Never fabricate operational statistics.
+
+When the database is empty, display meaningful empty states.
+
+MODULE 02 — CARGO REGISTRATION
+
+Build a complete cargo registration interface.
+
+Required information:
+
+Cargo owner:
+
+- Full name or registered business name.
+- Phone number.
+- Optional business identification information.
+
+Cargo:
+
+- Cargo category.
+- Cargo description.
+- Quantity.
+- Weight.
+- Measurement unit.
+- Number of packages.
+- Declared cargo value, optional where legally appropriate.
+
+Transportation:
+
+- Loading region.
+- Loading zone.
+- Loading woreda.
+- Loading station.
+- Destination region.
+- Destination zone.
+- Destination woreda.
+- Vehicle registration number.
+- Vehicle type.
+- Driver identification.
+- Driver phone number.
+
+Registration:
+
+- Registration number.
+- Date and time.
+- Registration officer.
+- Applicable official fee.
+- Payment status.
+- Cargo Movement ID.
+
+Support:
+
+- Draft registration.
+- Verified registration.
+- Approved registration.
+- Cancelled registration with authorization.
+- Registration correction with audit history.
+
+Prevent duplicate registrations using configurable duplicate detection.
+
+Do not silently modify previously verified cargo records.
+
+MODULE 03 — WEIGHT AND FEE CALCULATION
+
+Create a configurable government fee administration engine.
+
+Supported measurement units:
+
+- Kilogram (kg).
+- Quintal (100 kg).
+- Metric tonne.
+- Package.
+- Vehicle or shipment, if legally authorized.
+
+Allow government administrators to configure:
+
+- Fee calculation method.
+- Approved tariff.
+- Applicable cargo categories.
+- Effective date.
+- Applicable jurisdiction.
+- Exemptions.
+- Special cases.
+- Authorization reference.
+- Approval status.
+
+Example calculation:
+
+Registered cargo weight: 1,000 kg.
+
+Illustrative approved fee rate: ETB 10 per 100 kg.
+
+Calculated amount: ETB 100.
+
+IMPORTANT LEGAL SAFEGUARDS:
+
+The example rate is demonstration data only.
+
+Never present it as an actual Ethiopian government tariff.
+
+Do not independently invent a government tax, levy or compulsory cargo charge.
+
+A government fee can only become operational after the relevant competent authority establishes and approves its legal basis and tariff.
+
+Separate these concepts:
+
+1. Government registration or service fee.
+2. Transporter's freight charge.
+3. Insurance or other independently authorized charges.
+
+Never combine these into one unexplained payment.
+
+Every active tariff must have:
+
+- Approval reference.
+- Authorized institution.
+- Effective date.
+- Expiration date, if applicable.
+- Calculation method.
+- Audit history.
+
+If no legally approved fee exists, the system must support zero-fee registration and clearly show that no fee is currently applicable.
+
+MODULE 04 — PAYMENT AND DIGITAL RECEIPTS
+
+Build a payment administration module.
+
+Payment methods:
+
+- Bank transfer.
+- Mobile money.
+- Authorized payment service provider.
+- Government payment reference.
+- Cash, only where officially permitted.
+
+Payment statuses:
+
+- Pending.
+- Submitted.
+- Verified.
+- Failed.
+- Reversed.
+- Refunded, where authorized.
+
+Every successful payment must contain:
+
+- Unique payment reference.
+- Cargo Movement ID.
+- Amount.
+- Currency.
+- Payment method.
+- Payment provider.
+- Payment timestamp.
+- Verification reference.
+- Responsible officer or system process.
+
+Generate a digital receipt containing:
+
+- ETHIO CARGO CONTROL identity.
+- Cargo Movement ID.
+- Payment reference.
+- Cargo owner.
+- Amount paid.
+- Payment date.
+- Authorized fee description.
+- QR code.
+- Verification link.
+
+Never mark a payment successful simply because a user clicks a button.
+
+Real payment confirmation must come from an authenticated provider callback, verified bank reference or authorized reconciliation process.
+
+Until credentials and government payment integrations are configured, use a clearly labeled demonstration payment environment.
+
+Do not claim that actual government money has been collected in a prototype.
+
+Government payments must be directed to authorized government accounts.
+
+The platform vendor must never privately receive government fees.
+
+MODULE 05 — VEHICLE AND DRIVER MANAGEMENT
+
+Create a vehicle registry.
+
+Supported truck types include:
+
+- Mercedes-Benz trucks.
+- Isuzu trucks.
+- Sinotruk.
+- HOWO.
+- FAW.
+- Other registered commercial freight vehicles.
+
+Vehicle information:
+
+- Plate number.
+- Vehicle type.
+- Manufacturer.
+- Model.
+- Vehicle capacity.
+- Registered owner.
+- Operator.
+- Registration status.
+- GPS device identifier, where available.
+- Monitoring status.
+
+Driver information:
+
+- Full name.
+- Phone number.
+- Driving licence reference.
+- Assigned vehicle.
+- Employment or operator relationship.
+- Verification status.
+
+Do not expose confidential driver information on public tracking pages.
+
+MODULE 06 — TRUCK JOURNEY MANAGEMENT
+
+Build a journey management system.
+
+Every journey must contain:
+
+- Unique journey ID.
+- Vehicle.
+- Driver.
+- Origin.
+- Destination.
+- Departure date.
+- Expected arrival date, if supplied.
+- Associated cargo shipments.
+- Current journey status.
+
+Journey statuses:
+
+- Registered.
+- Loading.
+- Ready for departure.
+- In transit.
+- At checkpoint.
+- Delayed.
+- Arrived.
+- Delivery completed.
+- Cancelled.
+
+Support multiple cargo shipments under one journey.
+
+Government officers should be able to view all associated shipments according to their permissions.
+
+MODULE 07 — GPS AND LOCATION MONITORING
+
+Implement an extensible GPS tracking architecture.
+
+Support:
+
+1. Installed vehicle GPS devices.
+2. Authorized GPS provider APIs.
+3. Driver mobile application location updates.
+4. Authorized checkpoint updates.
+5. Manual location reporting when GPS is unavailable.
+
+Display:
+
+- Last reported location.
+- Latitude and longitude.
+- Timestamp.
+- Vehicle identifier.
+- Journey status.
+- Tracking source.
+- Connection status.
+
+IMPORTANT:
+
+Distinguish real-time GPS from delayed location updates.
+
+Never display a manual checkpoint update as live GPS.
+
+Show:
+
+- Live GPS.
+- Last known GPS.
+- Manual checkpoint update.
+- Location unavailable.
+
+The application must support low-connectivity environments.
+
+GPS tracking must be designed around lawful authority, appropriate notice, access control and the Ethiopian Personal Data Protection Proclamation.
+
+Do not expose driver location history to unauthorized users.
+
+Create GPS provider integration adapters, but do not pretend external GPS devices or APIs are already connected.
+
+MODULE 08 — PUBLIC CARGO TRACKING
+
+Create a simple public tracking page.
+
+Headline:
+
+TRACK YOUR CARGO
+
+The customer enters:
+
+- Cargo Movement ID.
+- Or scans the QR code.
+
+Show:
+
+- Cargo registration confirmation.
+- Origin.
+- Destination.
+- Cargo category.
+- Vehicle registration number.
+- Journey status.
+- Latest available location.
+- Last update timestamp.
+- Payment status.
+- Delivery status.
+
+Example:
+
+Cargo ID: ECC-2026-000001
+
+Origin: Addis Ababa
+
+Destination: Nekemte
+
+Vehicle: 3-XXXXXX
+
+Status: In Transit
+
+Last Location: Last verified location
+
+Last Update: Date and time
+
+Do not expose:
+
+- Personal identity documents.
+- Driver licence details.
+- Private phone numbers.
+- Other merchants' cargo.
+- Government-only records.
+- Sensitive operational information.
+
+The public tracking page must be accessible without creating an account, subject to secure rate limiting and access protection.
+
+MODULE 09 — LOADING STATION MANAGEMENT
+
+Build a dedicated loading station application.
+
+Each station has:
+
+- Station name.
+- Region.
+- Zone.
+- Woreda.
+- Address.
+- Authorized officers.
+- Station status.
+- Registration activity.
+
+Station workflow:
+
+1. Register cargo owner.
+2. Enter cargo details.
+3. Verify weight.
+4. Identify the vehicle and driver.
+5. Calculate the authorized fee.
+6. Record or verify payment.
+7. Generate cargo registration.
+8. Print or share the QR receipt.
+
+Support:
+
+- Mobile devices.
+- Desktop computers.
+- Barcode and QR scanning.
+- Printable receipts.
+- Low-bandwidth interfaces.
+
+MODULE 10 — REGIONAL GOVERNMENT DASHBOARD
+
+Create separate regional dashboards.
+
+Regional officers can view:
+
+- Cargo registrations in their jurisdiction.
+- Active journeys.
+- Registered cargo weight.
+- Revenue recorded.
+- Loading station performance.
+- Vehicle activity.
+- Route statistics.
+- Pending registrations.
+- Delivery status.
+
+Regional officers must not access unrelated regions unless explicitly authorized.
+
+Federal administrators may access consolidated national reports.
+
+MODULE 11 — NATIONAL CARGO INTELLIGENCE
+
+Create a national freight intelligence center.
+
+Reports:
+
+- Cargo movements by region.
+- Cargo weight by region.
+- Cargo categories.
+- Loading station activity.
+- Origin and destination analysis.
+- Active freight corridors.
+- Vehicle utilization indicators.
+- Journey completion rates.
+- Delayed journeys.
+- Payment reconciliation.
+- Revenue by authorized tariff.
+- Monthly freight statistics.
+
+Provide:
+
+- Interactive charts.
+- Ethiopian map visualization.
+- Date filters.
+- Regional comparisons.
+- CSV export.
+- Printable PDF reports.
+
+Clearly distinguish:
+
+- Actual registered cargo.
+- Estimated statistics.
+- Demonstration data.
+
+Do not claim that registered cargo represents all cargo transported in Ethiopia.
+
+MODULE 12 — ADMINISTRATION AND APPROVALS
+
+Create an administration console.
+
+Functions:
+
+- Government user management.
+- Role assignments.
+- Region management.
+- Loading station approvals.
+- Vehicle registry oversight.
+- Driver registry oversight.
+- Fee tariff configuration.
+- Fee approval workflows.
+- Payment reconciliation.
+- Registration correction approvals.
+- Audit logs.
+- System configuration.
+- Integration management.
+
+Require maker-checker approval for sensitive operations such as tariff changes, payment reversals and privileged access changes.
+
+Never allow an ordinary registration officer to change official tariffs.
+
+MODULE 13 — AUDIT AND ACCOUNTABILITY
+
+Record important actions:
+
+- User login.
+- Cargo registration.
+- Cargo modification.
+- Cargo cancellation.
+- Fee calculation.
+- Payment submission.
+- Payment verification.
+- Payment reversal.
+- GPS data receipt.
+- Journey status change.
+- Delivery confirmation.
+- Tariff modification.
+- User permission change.
+
+Each audit event must include:
+
+- Actor.
+- Action.
+- Entity.
+- Entity identifier.
+- Timestamp.
+- Previous value where applicable.
+- New value where applicable.
+- Reason.
+- Request or correlation ID.
+
+Posted payment records and important audit records must not be silently deleted.
+
+MODULE 14 — NOTIFICATIONS
+
+Create in-app notifications for:
+
+- Cargo registration completed.
+- Payment verified.
+- Journey departed.
+- Shipment delayed.
+- Journey arrived.
+- Delivery completed.
+- Registration requires approval.
+- Payment reconciliation required.
+- GPS connection lost.
+
+External SMS, email, Telegram and WhatsApp integrations must remain disabled until authorized provider credentials are configured.
+
+MODULE 15 — PLATFORM SECURITY
+
+Implement:
+
+- Secure authentication.
+- Password hashing.
+- Session management.
+- Role-based access control.
+- Server-side authorization.
+- Rate limiting.
+- Input validation.
+- Secure API endpoints.
+- Audit logging.
+- Database backups.
+- Encryption in transit.
+- Secure file handling.
+- Protection against SQL injection.
+- Protection against cross-site scripting.
+- Protection against unauthorized access.
+
+Never trust user-supplied region, station, business or cargo ownership identifiers without checking permissions.
+
+Enforce access control at the backend and database levels.
+
+Protect driver and cargo owner personal information.
+
+Apply data minimization and appropriate retention policies.
+
+Do not expose secrets or database credentials in frontend code.
+
+---
+
+4. USER ROLES AND PERMISSIONS
+
+Implement granular role-based access control.
+
+Platform roles:
+
+1. Federal Super Administrator.
+2. Federal Government Officer.
+3. Regional Administrator.
+4. Regional Transport Officer.
+5. Zone Transport Officer.
+6. Woreda Transport Officer.
+7. Loading Station Administrator.
+8. Cargo Registration Officer.
+9. Payment Reconciliation Officer.
+10. Auditor.
+11. Transport Operator.
+12. Driver.
+13. Cargo Owner.
+
+Permissions:
+
+- View.
+- Create.
+- Edit.
+- Verify.
+- Approve.
+- Cancel.
+- Reconcile.
+- Export.
+- Configure.
+
+Access must follow the principle of least privilege.
+
+Federal officers can access authorized national information.
+
+Regional officers can access their assigned jurisdiction.
+
+Loading station officers can register cargo at their assigned station.
+
+Drivers can access their assigned journeys.
+
+Cargo owners can access only their own shipments.
+
+Public users can access only permitted tracking information.
+
+---
+
+5. DATABASE ARCHITECTURE
+
+Use PostgreSQL as the primary database.
+
+Use PostGIS for geographical information where supported.
+
+Design a normalized relational schema.
+
+Core tables:
+
+IDENTITY:
+
+- users
+- user_profiles
+- roles
+- permissions
+- role_permissions
+- user_role_assignments
+- user_sessions
+
+GEOGRAPHY:
+
+- regions
+- zones
+- woredas
+- loading_stations
+- transport_corridors
+- checkpoints
+
+VEHICLES:
+
+- vehicles
+- vehicle_owners
+- transport_operators
+- drivers
+- vehicle_driver_assignments
+- gps_devices
+
+CARGO:
+
+- cargo_owners
+- cargo_movements
+- cargo_categories
+- cargo_items
+- cargo_documents
+- cargo_verifications
+- cargo_qr_codes
+
+JOURNEYS:
+
+- journeys
+- journey_cargo_movements
+- journey_status_history
+- journey_checkpoints
+- delivery_confirmations
+
+FEES:
+
+- fee_schedules
+- fee_categories
+- fee_exemptions
+- fee_approvals
+- fee_calculations
+
+PAYMENTS:
+
+- payments
+- payment_verifications
+- payment_reconciliations
+- payment_reversals
+- government_receipts
+
+GPS:
+
+- gps_providers
+- gps_device_events
+- vehicle_location_events
+- tracking_sessions
+
+ADMINISTRATION:
+
+- government_institutions
+- government_users
+- regional_assignments
+- loading_station_assignments
+- approval_requests
+- audit_logs
+
+SYSTEM:
+
+- notifications
+- documents
+- system_settings
+- integration_logs
+- support_tickets
+
+Requirements:
+
+- Foreign keys.
+- Unique constraints.
+- Appropriate indexes.
+- Database transactions.
+- Check constraints.
+- Soft deletion only for eligible records.
+- Immutable financial audit history.
+- Server-enforced access control.
+- Migration versioning.
+
+Every cargo movement must have a unique identifier.
+
+Every payment must be associated with an appropriate cargo movement or authorized transaction.
+
+Every journey must support multiple cargo movements.
+
+Every GPS event must include a source and timestamp.
+
+Never store all location information as unstructured text.
+
+---
+
+6. TECHNICAL ARCHITECTURE
+
+Recommended frontend:
+
+- React.
+- TypeScript.
+- Modern component architecture.
+- Responsive CSS.
+- Accessible components.
+- Interactive maps.
+- Reusable design system.
+
+Backend:
+
+- Node.js.
+- Express or another suitable structured API framework.
+- Server-side validation.
+- Authentication middleware.
+- Authorization middleware.
+- Service layer.
+- Database transaction management.
+- Integration adapters.
+
+Database:
+
+- PostgreSQL.
+- PostGIS.
+- Drizzle ORM or an equivalent reliable ORM.
+- Versioned migrations.
+
+Maps:
+
+Use a properly licensed map provider or open mapping solution.
+
+GPS:
+
+Create provider adapters and a documented GPS ingestion API.
+
+QR:
+
+Use a reliable QR code library with secure verification URLs.
+
+Payments:
+
+Build a payment abstraction layer.
+
+Do not claim integration with Telebirr, banks or other payment providers until a real provider integration has been configured and tested.
+
+Deployment:
+
+- Separate frontend and backend configuration.
+- Environment variables.
+- Database migrations.
+- Structured logging.
+- Health checks.
+- Monitoring.
+- Automated backups.
+- Recovery documentation.
+- API documentation.
+
+The architecture must support eventual national-scale deployment without requiring a complete rewrite.
+
+---
+
+7. DESIGN SYSTEM
+
+Create a premium national digital infrastructure interface.
+
+Visual direction:
+
+- Deep navy.
+- White.
+- Light grey.
+- Sophisticated blue.
+- Restrained gold accents.
+- Professional typography.
+- Clean information hierarchy.
+- Minimal animation.
+- Precise data visualization.
+
+Avoid:
+
+- Excessive gradients.
+- Crowded dashboards.
+- Unnecessary decorative illustrations.
+- Generic AI dashboard appearance.
+- Unreadable tables.
+- Fake operational data.
+
+The interface should feel like a serious national government technology platform.
+
+DESKTOP:
+
+- Left navigation.
+- Government dashboard.
+- Top navigation.
+- Global search.
+- Notifications.
+- Region selector.
+- Date filter.
+- User profile.
+
+MOBILE:
+
+- Responsive layout.
+- Touch-friendly registration.
+- QR scanning.
+- Mobile tracking.
+- Fast loading.
+- Low-bandwidth support.
+
+Create reusable components:
+
+- Dashboard cards.
+- Data tables.
+- Search.
+- Filters.
+- Registration forms.
+- Approval modals.
+- Status indicators.
+- Maps.
+- Charts.
+- QR receipts.
+- Notifications.
+- Error states.
+- Empty states.
+
+---
+
+8. MAIN APPLICATION NAVIGATION
+
+Create the following navigation structure:
+
+OVERVIEW
+
+- National Dashboard
+- Regional Dashboard
+- Cargo Intelligence
+
+CARGO MANAGEMENT
+
+- Register Cargo
+- Cargo Registry
+- Cargo Verification
+- Cargo Categories
+
+TRANSPORT MANAGEMENT
+
+- Vehicles
+- Drivers
+- Operators
+- Journeys
+- GPS Monitoring
+- Checkpoints
+
+REVENUE ADMINISTRATION
+
+- Fee Configuration
+- Fee Calculations
+- Payments
+- Receipts
+- Reconciliation
+
+GOVERNMENT NETWORK
+
+- Regions
+- Zones
+- Woredas
+- Loading Stations
+- Government Users
+
+TRACKING
+
+- Shipment Tracking
+- Journey Monitoring
+- Delivery Confirmation
+
+REPORTS
+
+- Cargo Reports
+- Regional Reports
+- Revenue Reports
+- Vehicle Reports
+- Audit Reports
+
+ADMINISTRATION
+
+- User Management
+- Roles and Permissions
+- Approvals
+- Integrations
+- System Settings
+- Audit Logs
+
+PUBLIC WEBSITE
+
+- Home
+- About
+- How It Works
+- Cargo Tracking
+- Government Contact
+- Login
+
+---
+
+9. MAIN USER WORKFLOWS
+
+WORKFLOW A — CARGO REGISTRATION
+
+Cargo owner arrives at loading station.
+
+Officer enters cargo owner information.
+
+Officer enters cargo details.
+
+Officer identifies the vehicle and driver.
+
+Cargo weight is verified.
+
+System calculates the applicable authorized fee.
+
+Payment is recorded or verified.
+
+System generates the Cargo Movement ID.
+
+System generates a QR receipt.
+
+Cargo is associated with a journey.
+
+WORKFLOW B — MULTIPLE MERCHANTS ON ONE TRUCK
+
+Merchant A registers cargo.
+
+Merchant B registers cargo.
+
+Merchant C registers cargo.
+
+All three cargo movements are assigned to one truck journey.
+
+Each merchant receives a separate tracking ID.
+
+Government sees the total registered cargo under that journey according to permissions.
+
+WORKFLOW C — CUSTOMER TRACKING
+
+Customer opens the public tracking page.
+
+Customer enters the Cargo Movement ID.
+
+System validates the reference.
+
+System displays permitted shipment information.
+
+Customer sees the latest available journey location and status.
+
+WORKFLOW D — PAYMENT RECONCILIATION
+
+Payment is submitted.
+
+Provider or authorized bank reference is received.
+
+System verifies the payment.
+
+Payment is marked verified.
+
+Digital receipt becomes available.
+
+Payment reconciliation report is updated.
+
+WORKFLOW E — JOURNEY MONITORING
+
+Vehicle begins journey.
+
+GPS provider sends location events.
+
+System associates events with the active journey.
+
+Government dashboard displays the latest verified location.
+
+Cargo owners see permitted tracking information.
+
+Vehicle reaches destination.
+
+Authorized officer confirms arrival or delivery.
+
+Journey is closed.
+
+WORKFLOW F — GOVERNMENT REPORTING
+
+Government officer selects a date range.
+
+Officer selects region or jurisdiction.
+
+System retrieves authorized records.
+
+System calculates cargo volume and verified payments.
+
+Officer exports a report.
+
+All exported information respects access permissions.
+
+---
+
+10. ETHIOPIAN LOCALIZATION
+
+Primary currency:
+
+Ethiopian Birr (ETB).
+
+Languages:
+
+- English.
+- Amharic.
+- Afaan Oromoo.
+
+Use a structured translation system.
+
+Geographical hierarchy:
+
+- Ethiopia.
+- Regional states and city administrations.
+- Zones.
+- Woredas.
+- Loading stations.
+
+Support:
+
+- Ethiopian phone number validation.
+- Gregorian calendar.
+- Optional Ethiopian calendar display.
+- Kilogram.
+- Quintal.
+- Metric tonne.
+- Local address structures.
+- Low-bandwidth operation.
+
+The geography database must be configurable because administrative structures can change.
+
+Do not hardcode outdated regional boundaries.
+
+---
+
+11. LEGAL AND GOVERNMENT INTEGRATION REQUIREMENTS
+
+Design the platform to support integration with relevant Ethiopian institutions.
+
+Potential institutional stakeholders include:
+
+- Ministry of Transport and Logistics.
+- Regional transport bureaus.
+- Authorized local government administrations.
+- Ethiopian Customs Commission, where appropriate.
+- Licensed payment service providers.
+- Licensed GPS service providers.
+- Commercial road freight transport operators.
+
+IMPORTANT:
+
+Do not represent ETHIO CARGO CONTROL as an officially approved government system.
+
+Do not use government logos without authorization.
+
+Do not claim that the platform has government approval.
+
+Do not collect compulsory government fees without a valid legal basis and official authorization.
+
+The implementation must distinguish:
+
+1. Cargo registration and monitoring.
+2. Existing authorized government service fees.
+3. Any proposed new fee requiring legal approval.
+4. Private platform implementation and maintenance revenue.
+
+The system must be able to operate in a demonstration mode without real government fee collection.
+
+Design integration points for existing government transport and customs systems.
+
+Avoid duplicating existing customs declaration and international cargo control functions.
+
+The platform must comply with applicable Ethiopian data protection, cybersecurity, electronic payment and transport regulations.
+
+---
+
+12. DEMONSTRATION MODE
+
+Create clearly labeled demonstration data.
+
+Example cargo:
+
+Cargo ID: ECC-2026-000001
+
+Cargo owner: Demo Merchant A
+
+Origin: Addis Ababa
+
+Destination: Nekemte
+
+Cargo category: Consumer Goods
+
+Weight: 1,000 kg
+
+Vehicle: Demo Truck 001
+
+Journey status: In Transit
+
+Fee: Illustrative only
+
+Payment status: Demo Verified
+
+All demonstration records must display a DEMO label.
+
+Never mix demonstration records with real operational records.
+
+Create a resettable demonstration environment.
+
+Do not generate fake live GPS data.
+
+If simulated GPS is used for demonstration, clearly identify it as simulated.
+
+---
+
+13. TESTING AND QUALITY ASSURANCE
+
+Write automated tests for:
+
+- Authentication.
+- User permissions.
+- Regional data isolation.
+- Cargo registration.
+- Duplicate cargo detection.
+- Multiple merchants per journey.
+- Vehicle assignment.
+- Fee calculation.
+- Tariff effective dates.
+- Payment verification.
+- Failed payment handling.
+- Payment reconciliation.
+- QR verification.
+- Public tracking privacy.
+- GPS event ingestion.
+- Journey status transitions.
+- Delivery confirmation.
+- Audit logging.
+- Regional reporting.
+- National reporting.
+
+Critical acceptance criteria:
+
+1. A cargo owner cannot view another owner's private cargo information.
+2. A regional officer cannot access unauthorized regions.
+3. A loading station officer cannot change government tariffs.
+4. An unverified payment cannot become successful.
+5. One truck can carry multiple separately registered shipments.
+6. Every shipment has a unique Cargo Movement ID.
+7. Public tracking does not expose confidential driver information.
+8. GPS updates retain their actual timestamps and sources.
+9. Manual updates are not represented as live GPS.
+10. Every sensitive administrative action is auditable.
+11. No compulsory fee can be activated without an authorized tariff.
+12. Reports use actual database records.
+13. Demo records are isolated from production records.
+
+Do not declare the system production-ready merely because the frontend renders.
+
+---
+
+14. IMPLEMENTATION STRATEGY
+
+Build the application in six phases.
+
+PHASE 1 — FOUNDATION
+
+- Inspect the new project environment.
+- Establish architecture.
+- Create database schema.
+- Configure authentication.
+- Implement roles and permissions.
+- Create government dashboard shell.
+- Create responsive design system.
+- Implement geography and administrative hierarchy.
+
+PHASE 2 — CORE CARGO OPERATIONS
+
+- Cargo owner registration.
+- Cargo registration.
+- Cargo categories.
+- Vehicle management.
+- Driver management.
+- Journey management.
+- Multiple shipments per journey.
+- QR generation.
+- Cargo verification.
+
+PHASE 3 — PAYMENT ADMINISTRATION
+
+- Fee configuration.
+- Tariff approval workflow.
+- Fee calculation engine.
+- Payment records.
+- Payment verification adapters.
+- Digital receipts.
+- Reconciliation.
+
+PHASE 4 — TRACKING
+
+- Public tracking page.
+- GPS architecture.
+- GPS provider adapters.
+- Journey monitoring.
+- Checkpoint updates.
+- Delivery confirmation.
+
+PHASE 5 — NATIONAL INTELLIGENCE
+
+- Federal dashboard.
+- Regional dashboards.
+- National map.
+- Cargo reports.
+- Revenue reports.
+- Freight statistics.
+- CSV and PDF exports.
+
+PHASE 6 — SECURITY AND DEPLOYMENT
+
+- Security audit.
+- Access control testing.
+- Integration testing.
+- Performance testing.
+- Database backup.
+- Monitoring.
+- Deployment documentation.
+- Production readiness review.
+
+Keep all modules architecturally represented throughout implementation.
+
+---
+
+15. FINAL EXECUTION INSTRUCTIONS
+
+BEGIN IMPLEMENTATION NOW.
+
+First inspect the available project environment and files.
+
+This is a new, independent application.
+
+Do not modify ETHIO BIZ OS.
+
+Do not connect to its database.
+
+Do not reuse its authentication or branding.
+
+Establish the complete architecture, database, backend and frontend.
+
+Then begin implementing actual working functionality.
+
+Do not stop after producing a technical plan.
+
+Prioritize these first working capabilities:
+
+1. Government login.
+2. Government dashboard.
+3. Cargo registration.
+4. Vehicle registration.
+5. Journey creation.
+6. Multiple shipments assigned to one journey.
+7. Fee calculation using configurable demonstration tariffs.
+8. Payment recording.
+9. QR receipt generation.
+10. Public cargo tracking.
+
+Use real PostgreSQL persistence.
+
+Do not use local browser storage as a substitute for a production database.
+
+Do not simulate successful external payments.
+
+Do not claim real GPS integration until an actual provider is configured.
+
+Do not invent legal approvals.
+
+At the end of each implementation stage, report:
+
+- Implemented functionality.
+- Database tables created.
+- Backend endpoints completed.
+- Frontend screens completed.
+- Tests executed and results.
+- Security issues identified.
+- Integrations still pending.
+- Deployment status.
+- Remaining work.
+
+Provide exact run and deployment instructions.
+
+FINAL PRODUCT STANDARD
+
+ETHIO CARGO CONTROL must become a reliable, secure and scalable digital infrastructure for domestic road freight administration in Ethiopia.
+
+The product must prioritize:
+
+- Government accountability.
+- Cargo visibility.
+- Accurate records.
+- Transparent authorized payments.
+- Reliable shipment identification.
+- Secure location monitoring.
+- National freight intelligence.
+- Simple operation.
+- Long-term maintainability.
+
+Build a real national cargo control platform, not another truck-booking marketplace.
+
+BEGIN.
