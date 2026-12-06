@@ -17,15 +17,15 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Set up Node.js
-        uses: actions/setup-node@v4
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
         with:
-          node-version: 22
-      - name: Install dependencies
-        run: npm install
+          bun-version: 1.4.5
+      - name: Install locked dependencies
+        run: bun install --frozen-lockfile
       - name: Domain tests
-        run: npm test
+        run: bun run test
       - name: TypeScript check
-        run: npm run lint
+        run: bun run lint
       - name: Production build
-        run: npm run build
+        run: bun run build
