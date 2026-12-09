@@ -48,6 +48,25 @@ async function startServer() {
 
   app.listen(PORT, '0.0.0.0', () => {
     console.log(`ETHIO CARGO CONTROL server running on port ${PORT}`);
+
+    // Temporary, read-only production diagnostic. Logs table names only.
+    void (async () => {
+      let client: import('pg').PoolClient | undefined;
+      try {
+        const { createPool } = await import('./src/db/index.ts');
+        client = await createPool().connect();
+        const result = await client.query(
+          "SELECT table_name FROM information_schema.tables WHERE table_schema = $1 ORDER BY table_name",
+          ['public'],
+        );
+        console.log('[DB INVENTORY] public tables:', JSON.stringify(result.rows.map((row: { table_name: string }) => row.table_name)));
+      } catch (error) {
+        const code = (error as { code?: string })?.code ?? 'unknown';
+        console.error('[DB INVENTORY] read-only inspection failed; error code:', code);
+      } finally {
+        client?.release();
+      }
+    })();
   });
 }
 
