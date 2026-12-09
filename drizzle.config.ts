@@ -5,11 +5,12 @@ export default defineConfig({
   out: './drizzle',
   dialect: 'postgresql',
   dbCredentials: {
-    host: process.env.SQL_HOST ?? '127.0.0.1',
+    // Schema generation is offline. Real database commands must use Render env vars.
+    host: process.env.SQL_HOST ?? '',
     port: Number(process.env.SQL_PORT ?? 5432),
-    user: process.env.SQL_USER ?? 'postgres',
+    user: process.env.SQL_USER ?? '',
     password: process.env.SQL_PASSWORD ?? '',
-    database: process.env.SQL_DB_NAME ?? 'ethio_cargo_control_db',
+    database: process.env.SQL_DB_NAME ?? '',
   },
   strict: true,
   verbose: true,
