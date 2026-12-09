@@ -10,7 +10,7 @@ jobs:
   generate:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out the PR branch
+      - name: Check out the selected branch
         uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}
