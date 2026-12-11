@@ -46,7 +46,9 @@ The existing Express API exposes the following route families. Exact request/res
 
 ## Authentication compatibility decision
 
-The current browser client uses Firebase Authentication ID tokens and sends them as Bearer tokens. The current Express middleware verifies token signature, audience, expiry and revocation, then provisions new accounts with least-privilege `CARGO_OWNER`. The PHP API must retain a verified token trust boundary and must not accept decoded-but-unverified JWT claims. The selected PHP Firebase verification library and revocation-check behavior must be validated before implementing sign-in endpoints. Never place Firebase service-account credentials in the browser or public web root.
+The current browser client uses Firebase Authentication ID tokens and sends them as Bearer tokens. The current Express middleware verifies token signature, audience, expiry and revocation, then provisions new accounts with least-privilege `CARGO_OWNER`. The PHP API must retain a verified token trust boundary and must not accept decoded-but-unverified JWT claims. The PHP branch now contains a Kreait Firebase verifier configured for revocation checking, a database-backed user repository, an authenticated actor, and an authenticator composition service. New accounts receive CARGO_OWNER only; existing assignments and ACTIVE/SUSPENDED status are loaded from MySQL. These components are not yet wired into HTTP middleware and have not been validated against a live Firebase project or MySQL server. Never place Firebase service-account credentials in the browser or public web root.
+
+A JurisdictionPolicy helper now mirrors the current TypeScript decision rules for region, cargo, journey, payment, payment verification and tariff access. A standalone PHP regression script covers representative allow/deny cases. It is not yet an exhaustive test of all 13 roles or a substitute for SQL-level query scoping; controllers must enforce jurisdiction in the database query and every mutation.
 
 ## Critical parity tests
 
@@ -65,7 +67,7 @@ The current browser client uses Firebase Authentication ID tokens and sends them
 1. Finish schema and behavior inventory from source code.
 2. Design MySQL DDL with InnoDB, utf8mb4, explicit foreign keys and indexes.
 3. Implement PHP domain services and repository layer before exposing mutation endpoints.
-4. Implement and test authentication, role scopes and transaction boundaries.
+4. Complete HTTP authentication integration; test all 13 roles, jurisdiction scopes and transaction boundaries.
 5. Port endpoint families in dependency order.
 6. Keep the React client stable; adapt only API differences required by the PHP deployment.
 7. Export a verified PostgreSQL backup and rehearse import into the separate MySQL testing database.
