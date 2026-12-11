@@ -10,7 +10,9 @@ final class BearerToken
 {
     public static function fromServer(array $server): string
     {
-        $header = $server['HTTP_AUTHORIZATION'] ?? '';
+        $header = $server['HTTP_AUTHORIZATION']
+            ?? $server['REDIRECT_HTTP_AUTHORIZATION']
+            ?? '';
 
         if (!is_string($header) || !preg_match('/^Bearer\s+(.+)$/i', trim($header), $matches)) {
             throw new RuntimeException('Authentication required.');
