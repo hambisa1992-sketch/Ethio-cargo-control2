@@ -18,5 +18,9 @@
   "config": {
     "optimize-autoloader": true,
     "sort-packages": true
+  },
+  "scripts": {
+    "test:rbac": "php tests/JurisdictionPolicyTest.php",
+    "test:fees": "php tests/AuthorizedFeeCalculatorTest.php"
   }
 }
