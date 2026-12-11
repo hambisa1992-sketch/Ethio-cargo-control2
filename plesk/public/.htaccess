@@ -1,7 +1,7 @@
 Options -Indexes
 
 <IfModule mod_rewrite.c>
-    RewriteEngine On
+    RewriteEngine On\n\n    # Preserve Bearer Authorization for PHP-FPM / FastCGI environments.\n    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
     # Deny access to hidden files and directories.
     RewriteRule (^|/)\. - [F,L]
