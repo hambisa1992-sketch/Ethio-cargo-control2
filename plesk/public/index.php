@@ -63,6 +63,37 @@ $router->get('/api/checkpoints', static function () use ($geographyHandler): voi
     $geographyHandler('checkpoints');
 });
 
+
+$router->get('/api/cargo', static function (): void {
+    $actor = AuthGuard::requireActor();
+    $search = trim((string) ($_GET['q'] ?? ''));
+    $status = strtoupper(trim((string) ($_GET['status'] ?? '')));
+    $regionRaw = $_GET['regionId'] ?? null;
+
+    if (strlen($search) > 120 || strlen($status) > 32) {
+        JsonResponse::send(['ok' => false, 'error' => 'invalid_query_parameter'], 400);
+    }
+
+    $regionId = null;
+    if ($regionRaw !== null && $regionRaw !== '') {
+        if (!is_string($regionRaw) || !ctype_digit($regionRaw) || (int) $regionRaw < 1) {
+            JsonResponse::send(['ok' => false, 'error' => 'invalid_query_parameter', 'parameter' => 'regionId'], 400);
+        }
+        $regionId = (int) $regionRaw;
+    }
+
+    try {
+        $repository = new EthioCargo\\Domain\\CargoRepository(EthioCargo\\Database::connection());
+        $cargos = $repository->listVisible($actor, $search, $status, $regionId);
+        JsonResponse::send(['cargos' => $cargos]);
+    } catch (\\DomainException $error) {
+        JsonResponse::send(['ok' => false, 'error' => 'region_access_denied'], 403);
+    } catch (Throwable $error) {
+        error_log('Cargo list endpoint failed: ' . get_class($error));
+        JsonResponse::send(['ok' => false, 'error' => 'cargo_service_unavailable'], 500);
+    }
+});
+
 $router->get('/api/health', static function (): void {
     JsonResponse::send([
         'ok' => true,
