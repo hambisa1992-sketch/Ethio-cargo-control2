@@ -68,10 +68,12 @@ Shared hosting is not a VPS. Do not assume Node.js, PostgreSQL, SSH, queue worke
 - [x] Authenticated geography lookup endpoints for regions, zones, woredas, loading stations and checkpoints with SQL-side scope.
 - [x] Authenticated GET /api/cargo list endpoint with SQL-side federal, regional, zone, woreda, station, cargo-owner, driver and transport-operator scope.
 - [x] Driver/operator cargo responses mask merchant phone numbers.
+- [x] Initial PHP authorized-fee calculator port with specificity ordering, effective-date checks, zero-fee handling and demo-tariff disclaimer.
+- [x] Standalone fee calculator regression assertions and Composer test commands added (execution still pending).
 - [x] Initial standalone authorization regression assertions added.
 - [ ] Provider environment verified.
 - [ ] MySQL DDL imported and validated against the actual hosting MySQL version.
-- [ ] Cargo creation, status transitions, fleet, journey, fee, payment, receipt, approval and audit endpoints ported.
+- [ ] Cargo creation and status transitions, fleet, journey, payment, receipt, approval and audit endpoints ported; the fee calculator is a domain helper only and is not yet wired to a cargo-registration endpoint.
 - [ ] Full endpoint-level RBAC, SQL scoping and Maker-Checker transaction tests completed.
 - [ ] PHP lint, Composer installation, Firebase verification and MySQL integration tests executed.
 - [ ] Frontend API compatibility and privacy tests completed.
