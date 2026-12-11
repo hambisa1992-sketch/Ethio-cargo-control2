@@ -15,6 +15,43 @@ $router->get('/api/me', static function (): void {
     JsonResponse::send(['user' => $actor]);
 });
 
+
+$geographyHandler = static function (string $resource): void {
+    $actor = AuthGuard::requireActor();
+    $parseId = static function (string $key): ?int {
+        $value = $_GET[$key] ?? null;
+        if ($value === null || $value === '') {
+            return null;
+        }
+        if (!is_string($value) || !ctype_digit($value) || (int) $value < 1) {
+            JsonResponse::send(['ok' => false, 'error' => 'invalid_query_parameter', 'parameter' => $key], 400);
+        }
+        return (int) $value;
+    };
+
+    try {
+        $repository = new EthioCargo\\Domain\\GeographyRepository(EthioCargo\\Database::connection());
+        $rows = match ($resource) {
+            'regions' => $repository->regions($actor),
+            'zones' => $repository->zones($actor, $parseId('regionId')),
+            'woredas' => $repository->woredas($actor, $parseId('zoneId')),
+            'loading-stations' => $repository->stations($actor, $parseId('regionId'), $parseId('woredaId')),
+            'checkpoints' => $repository->checkpoints($actor),
+            default => [],
+        };
+        JsonResponse::send([$resource === 'loading-stations' ? 'loadingStations' : $resource => $rows]);
+    } catch (Throwable $error) {
+        error_log('Geography endpoint failed (' . $resource . '): ' . get_class($error));
+        JsonResponse::send(['ok' => false, 'error' => 'geography_service_unavailable'], 500);
+    }
+};
+
+$router->get('/api/regions', static fn (): mixed => $geographyHandler('regions'));
+$router->get('/api/zones', static fn (): mixed => $geographyHandler('zones'));
+$router->get('/api/woredas', static fn (): mixed => $geographyHandler('woredas'));
+$router->get('/api/loading-stations', static fn (): mixed => $geographyHandler('loading-stations'));
+$router->get('/api/checkpoints', static fn (): mixed => $geographyHandler('checkpoints'));
+
 $router->get('/api/health', static function (): void {
     JsonResponse::send([
         'ok' => true,
