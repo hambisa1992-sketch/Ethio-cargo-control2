@@ -30,7 +30,7 @@ $geographyHandler = static function (string $resource): void {
     };
 
     try {
-        $repository = new EthioCargo\Domain\\GeographyRepository(EthioCargo\\Database::connection());
+        $repository = new EthioCargo\Domain\GeographyRepository(EthioCargo\Database::connection());
         $rows = match ($resource) {
             'regions' => $repository->regions($actor),
             'zones' => $repository->zones($actor, $parseId('regionId')),
@@ -83,7 +83,7 @@ $router->get('/api/cargo', static function (): void {
     }
 
     try {
-        $repository = new EthioCargo\Domain\CargoRepository(EthioCargo\\Database::connection());
+        $repository = new EthioCargo\Domain\CargoRepository(EthioCargo\Database::connection());
         $cargos = $repository->listVisible($actor, $search, $status, $regionId);
         JsonResponse::send(['cargos' => $cargos]);
     } catch (\DomainException $error) {
