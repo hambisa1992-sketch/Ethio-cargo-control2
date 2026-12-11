@@ -62,7 +62,7 @@ final class CargoRepository
                          AND CHAR_LENGTH(REPLACE(REPLACE(actor_driver.phone, \' \', \'\'), \'-\', \'\')) = 10
                         THEN CONCAT(\'+251\', SUBSTRING(REPLACE(REPLACE(actor_driver.phone, \' \', \'\'), \'-\', \'\'), 2))
                         ELSE REPLACE(REPLACE(actor_driver.phone, \' \', \'\'), \'-\', \'\')
-                      END = :driver_phone
+                      END = :driver_phone_match
                     )
                   )
             )';
@@ -83,7 +83,7 @@ final class CargoRepository
                          AND CHAR_LENGTH(REPLACE(REPLACE(actor_operator.phone, \' \', \'\'), \'-\', \'\')) = 10
                         THEN CONCAT(\'+251\', SUBSTRING(REPLACE(REPLACE(actor_operator.phone, \' \', \'\'), \'-\', \'\'), 2))
                         ELSE REPLACE(REPLACE(actor_operator.phone, \' \', \'\'), \'-\', \'\')
-                      END = :operator_phone
+                      END = :operator_phone_match
                     )
                   )
             )';
