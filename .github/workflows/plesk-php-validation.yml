@@ -1,0 +1,68 @@
+name: Plesk PHP and MySQL validation
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "plesk/**"
+      - ".github/workflows/plesk-php-validation.yml"
+  push:
+    branches:
+      - "migration/ethiotelecom-plesk-php-mysql"
+    paths:
+      - "plesk/**"
+      - ".github/workflows/plesk-php-validation.yml"
+  workflow_dispatch:
+
+jobs:
+  php-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.2"
+          extensions: mbstring, pdo_mysql
+          coverage: none
+      - uses: actions/cache@v4
+        with:
+          path: ~/.composer/cache
+          key: ${{ runner.os }}-composer-${{ hashFiles('plesk/composer.json') }}
+          restore-keys: ${{ runner.os }}-composer-
+      - name: Validate Composer configuration
+        run: composer validate --no-check-publish --working-dir=plesk
+      - name: Install PHP dependencies
+        run: composer install --working-dir=plesk --no-interaction --prefer-dist
+      - name: PHP syntax lint
+        run: find plesk -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: Jurisdiction policy regression tests
+        run: composer --working-dir=plesk test:rbac
+      - name: Authorized fee regression tests
+        run: composer --working-dir=plesk test:fees
+
+  mysql-schema-validation:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: test-root-password
+          MYSQL_DATABASE: ethio_cargo_testing
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -ptest-root-password"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Import converted schema into disposable MySQL
+        run: mysql --protocol=TCP -h 127.0.0.1 -uroot -ptest-root-password ethio_cargo_testing < plesk/database/001_initial_schema.mysql.sql
+      - name: Seed the 13 platform roles
+        run: mysql --protocol=TCP -h 127.0.0.1 -uroot -ptest-root-password ethio_cargo_testing < plesk/database/002_platform_roles.mysql.sql
+      - name: Verify expected schema objects and role count
+        run: |
+          mysql --protocol=TCP -h 127.0.0.1 -uroot -ptest-root-password --batch --skip-column-names ethio_cargo_testing -e "SELECT CONCAT('tables=', COUNT(*)) FROM information_schema.tables WHERE table_schema = 'ethio_cargo_testing' AND table_type = 'BASE TABLE';"
+          mysql --protocol=TCP -h 127.0.0.1 -uroot -ptest-root-password --batch --skip-column-names ethio_cargo_testing -e "SELECT CONCAT('roles=', COUNT(*)) FROM roles;"
+          test "$(mysql --protocol=TCP -h 127.0.0.1 -uroot -ptest-root-password --batch --skip-column-names ethio_cargo_testing -e 'SELECT COUNT(*) FROM roles;')" = "13"
