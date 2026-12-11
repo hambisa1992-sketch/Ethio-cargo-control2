@@ -60,21 +60,22 @@ Shared hosting is not a VPS. Do not assume Node.js, PostgreSQL, SSH, queue worke
 ## Current implementation status
 
 - [x] Isolated migration branch created.
-- [x] PHP API entry point and safe routing foundation added.
-- [x] PDO MySQL connection wrapper added (credentials are environment-only).
-- [x] Firebase Admin token-verification adapter and Bearer-token parsing foundation added.
-- [x] Database-backed Firebase UID lookup and least-privilege CARGO_OWNER provisioning added.
-- [x] Database role permissions, account status and assigned jurisdiction loaded into an authenticated actor.
-- [x] Jurisdiction policy helpers ported for region, cargo, journey, payment and tariff decisions.\n- [x] Initial protected GET /api/me route wired through Firebase verification and MySQL-backed actor resolution.
-- [x] Initial standalone regression assertions added for key positive and negative authorization cases.
+- [x] PHP API entry point, Apache routing baseline and PDO MySQL connection wrapper added.
+- [x] Firebase token verification foundation, Bearer-header parsing, MySQL actor resolution and least-privilege CARGO_OWNER provisioning added.
+- [x] Role permissions, account status and jurisdiction assignments loaded from MySQL.
+- [x] Jurisdiction policy helpers ported for region, cargo, journey, payment, payment verification and tariff decisions.
+- [x] Protected GET /api/me endpoint.
+- [x] Authenticated geography lookup endpoints for regions, zones, woredas, loading stations and checkpoints with SQL-side scope.
+- [x] Authenticated GET /api/cargo list endpoint with SQL-side federal, regional, zone, woreda, station, cargo-owner, driver and transport-operator scope.
+- [x] Driver/operator cargo responses mask merchant phone numbers.
+- [x] Initial standalone authorization regression assertions added.
 - [ ] Provider environment verified.
-- [ ] Complete MySQL schema and migration generated from the authoritative PostgreSQL schema.
-- [ ] Apply and test jurisdiction policy across all protected operational endpoints; the geography routes are the first domain lookups, not full application parity.
-- [ ] Port remaining PHP API endpoints and domain/business rules; cargo creation, status transitions, fee/payment workflows and journey operations are not yet ported.
-- [ ] Execute PHP lint, Composer dependency installation, Firebase verification and MySQL integration tests.
-- [ ] Expand automated security, all-role RBAC, financial and privacy tests.
-- [ ] PostgreSQL export and MySQL import rehearsal.
-- [ ] Restore verification and cutover plan.
-- [ ] Hosting purchase, deployment and production cutover.
+- [ ] MySQL DDL imported and validated against the actual hosting MySQL version.
+- [ ] Cargo creation, status transitions, fleet, journey, fee, payment, receipt, approval and audit endpoints ported.
+- [ ] Full endpoint-level RBAC, SQL scoping and Maker-Checker transaction tests completed.
+- [ ] PHP lint, Composer installation, Firebase verification and MySQL integration tests executed.
+- [ ] Frontend API compatibility and privacy tests completed.
+- [ ] PostgreSQL export, MySQL import rehearsal, restore verification and cutover plan completed.
+- [ ] Hosting purchase, deployment and production cutover approved.
 
 The initial health endpoint only confirms that the PHP application is reachable. It is not evidence that the database is migrated or the application is production-ready.
