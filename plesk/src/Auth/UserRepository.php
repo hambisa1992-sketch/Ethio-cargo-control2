@@ -42,9 +42,13 @@ final class UserRepository
                 $email = $identity->email ?? strtolower($identity->uid . '@authenticated.local');
                 $fullName = $identity->displayName ?: (strstr($email, '@', true) ?: 'Account holder');
 
+                // UID uniqueness makes concurrent first-login provisioning idempotent.
+                // A collision on a different account's unique email still fails closed
+                // when the UID lookup below cannot find this Firebase identity.
                 $insert = $this->pdo->prepare(
                     "INSERT INTO users (uid, email, full_name, role_code, status, is_demo, created_at, updated_at) "
-                    . "VALUES (:uid, :email, :full_name, 'CARGO_OWNER', 'ACTIVE', 0, CURRENT_TIMESTAMP(3), CURRENT_TIMESTAMP(3))"
+                    . "VALUES (:uid, :email, :full_name, 'CARGO_OWNER', 'ACTIVE', 0, CURRENT_TIMESTAMP(3), CURRENT_TIMESTAMP(3)) "
+                    . "ON DUPLICATE KEY UPDATE uid = VALUES(uid)"
                 );
                 $insert->execute([
                     'uid' => $identity->uid,
