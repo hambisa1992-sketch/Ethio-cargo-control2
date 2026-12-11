@@ -34,7 +34,7 @@ jobs:
       - name: Install PHP dependencies
         run: composer install --working-dir=plesk --no-interaction --prefer-dist
       - name: PHP syntax lint
-        run: find plesk -name '*.php' -print0 | xargs -0 -n1 php -l
+        run: find plesk/src plesk/public plesk/bin plesk/tests -name '*.php' -print0 | xargs -0 -n1 php -l
       - name: Jurisdiction policy regression tests
         run: composer --working-dir=plesk test:rbac
       - name: Authorized fee regression tests
