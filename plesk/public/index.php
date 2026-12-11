@@ -83,10 +83,10 @@ $router->get('/api/cargo', static function (): void {
     }
 
     try {
-        $repository = new EthioCargo\\Domain\\CargoRepository(EthioCargo\\Database::connection());
+        $repository = new EthioCargo\Domain\CargoRepository(EthioCargo\\Database::connection());
         $cargos = $repository->listVisible($actor, $search, $status, $regionId);
         JsonResponse::send(['cargos' => $cargos]);
-    } catch (\\DomainException $error) {
+    } catch (\DomainException $error) {
         JsonResponse::send(['ok' => false, 'error' => 'region_access_denied'], 403);
     } catch (Throwable $error) {
         error_log('Cargo list endpoint failed: ' . get_class($error));
