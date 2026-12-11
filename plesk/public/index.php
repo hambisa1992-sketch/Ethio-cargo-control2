@@ -10,7 +10,10 @@ require dirname(__DIR__) . '/vendor/autoload.php';
 
 $router = new Router();
 
-$router->get('/api/me', static function (): void {\n    $actor = AuthGuard::requireActor();\n    JsonResponse::send(['user' => $actor]);\n});
+$router->get('/api/me', static function (): void {
+    $actor = AuthGuard::requireActor();
+    JsonResponse::send(['user' => $actor]);
+});
 
 $router->get('/api/health', static function (): void {
     JsonResponse::send([
