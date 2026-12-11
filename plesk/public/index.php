@@ -7,7 +7,7 @@ use EthioCargo\Http\Router;
 
 require dirname(__DIR__) . '/vendor/autoload.php';
 
-$router = new Router();
+$router = new Router();\n\n$router->get('/api/me', static function (): void {\n    $actor = AuthGuard::requireActor();\n    JsonResponse::send(['user' => $actor]);\n});
 
 $router->get('/api/health', static function (): void {
     JsonResponse::send([
