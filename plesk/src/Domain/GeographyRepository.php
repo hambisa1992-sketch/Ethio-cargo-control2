@@ -18,7 +18,7 @@ final class GeographyRepository
         if ($this->isFederal($actor)) {
             return $this->all('SELECT id, code, name_en, name_am, name_om, capital_city, latitude, longitude FROM regions WHERE is_active = 1 ORDER BY name_en');
         }
-        if ($this->hasRegionalScope($actor) && $actor->assignedRegionId !== null) {
+        if (in_array($actor->roleCode, ['REGIONAL_ADMIN', 'REGIONAL_TRANSPORT_OFFICER', 'ZONE_TRANSPORT_OFFICER', 'WOREDA_TRANSPORT_OFFICER', 'LOADING_STATION_ADMIN', 'CARGO_REGISTRATION_OFFICER'], true) && $actor->assignedRegionId !== null) {
             return $this->many(
                 'SELECT id, code, name_en, name_am, name_om, capital_city, latitude, longitude FROM regions WHERE is_active = 1 AND id = :region_id ORDER BY name_en',
                 ['region_id' => $actor->assignedRegionId]
@@ -138,7 +138,7 @@ final class GeographyRepository
         if ($this->isFederal($actor)) {
             return $this->all('SELECT id, code, name, corridor_name, region_id, latitude, longitude FROM checkpoints WHERE status = \'ACTIVE\' ORDER BY name');
         }
-        if ($this->hasRegionalScope($actor) && $actor->assignedRegionId !== null) {
+        if (in_array($actor->roleCode, ['REGIONAL_ADMIN', 'REGIONAL_TRANSPORT_OFFICER', 'ZONE_TRANSPORT_OFFICER', 'WOREDA_TRANSPORT_OFFICER', 'LOADING_STATION_ADMIN', 'CARGO_REGISTRATION_OFFICER'], true) && $actor->assignedRegionId !== null) {
             return $this->many(
                 'SELECT id, code, name, corridor_name, region_id, latitude, longitude FROM checkpoints WHERE status = \'ACTIVE\' AND region_id = :region_id ORDER BY name',
                 ['region_id' => $actor->assignedRegionId]
