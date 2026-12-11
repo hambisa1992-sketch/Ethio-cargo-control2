@@ -30,7 +30,7 @@ $geographyHandler = static function (string $resource): void {
     };
 
     try {
-        $repository = new EthioCargo\\Domain\\GeographyRepository(EthioCargo\\Database::connection());
+        $repository = new EthioCargo\Domain\\GeographyRepository(EthioCargo\\Database::connection());
         $rows = match ($resource) {
             'regions' => $repository->regions($actor),
             'zones' => $repository->zones($actor, $parseId('regionId')),
