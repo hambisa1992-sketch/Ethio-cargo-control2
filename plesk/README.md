@@ -72,10 +72,11 @@ Shared hosting is not a VPS. Do not assume Node.js, PostgreSQL, SSH, queue worke
 - [x] Standalone fee calculator regression assertions and Composer test commands added (execution still pending).
 - [x] Initial standalone authorization regression assertions added.
 - [ ] Provider environment verified.
-- [ ] MySQL DDL imported and validated against the actual hosting MySQL version.
+- [x] MySQL DDL imported successfully into disposable MySQL 8.0 in GitHub Actions; 13 platform roles seeded and verified. Actual Ethio telecom hosting engine/version remains to be confirmed.
 - [ ] Cargo creation and status transitions, fleet, journey, payment, receipt, approval and audit endpoints ported; the fee calculator is a domain helper only and is not yet wired to a cargo-registration endpoint.
 - [ ] Full endpoint-level RBAC, SQL scoping and Maker-Checker transaction tests completed.
-- [ ] PHP lint, Composer installation, Firebase verification and MySQL integration tests executed.
+- [x] PHP syntax lint, Composer validation/dependency installation, jurisdiction policy regression tests and fee calculator regression tests passed in GitHub Actions.
+- [ ] Firebase live token verification, API-to-MySQL integration tests, and tests against the actual Ethio telecom hosting engine/version completed.
 - [ ] Frontend API compatibility and privacy tests completed.
 - [ ] PostgreSQL export, MySQL import rehearsal, restore verification and cutover plan completed.
 - [ ] Hosting purchase, deployment and production cutover approved.
