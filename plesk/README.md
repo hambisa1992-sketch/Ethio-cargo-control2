@@ -69,7 +69,7 @@ Shared hosting is not a VPS. Do not assume Node.js, PostgreSQL, SSH, queue worke
 - [x] Initial standalone regression assertions added for key positive and negative authorization cases.
 - [ ] Provider environment verified.
 - [ ] Complete MySQL schema and migration generated from the authoritative PostgreSQL schema.
-- [ ] Apply jurisdiction policy and SQL scoping to each protected endpoint; the current /api/me route is the first authenticated route only.
+- [ ] Apply and test jurisdiction policy across all protected operational endpoints; the geography routes are the first domain lookups, not full application parity.
 - [ ] Port PHP API endpoints and remaining domain/business rules.
 - [ ] Execute PHP lint, Composer dependency installation, Firebase verification and MySQL integration tests.
 - [ ] Expand automated security, all-role RBAC, financial and privacy tests.
