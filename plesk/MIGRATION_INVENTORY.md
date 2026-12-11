@@ -55,9 +55,9 @@ A JurisdictionPolicy helper now mirrors the current TypeScript decision rules fo
 - `GET /api/me` — Firebase-authenticated actor profile.
 - `GET /api/regions`, `/api/zones`, `/api/woredas`, `/api/loading-stations`, `/api/checkpoints` — authenticated lookup lists with role/jurisdiction filters applied in SQL.
 - `GET /api/cargo` — authenticated cargo list with SQL-side scope for federal, regional, zone, woreda, station, cargo-owner, driver and transport-operator actors. Driver/operator responses mask merchant phone numbers. Driver/operator linkage uses the existing UID and normalized-phone relationship rules.
-- `AuthorizedFeeCalculator` — pure PHP port of the existing approved/effective fee schedule selection, specificity ordering, calculation methods, zero-fee behavior and demo disclaimer. It is not yet wired into a cargo-registration transaction. Standalone regression assertions and Composer test commands are present but have not been executed.
+- `AuthorizedFeeCalculator` — pure PHP port of the existing approved/effective fee schedule selection, specificity ordering, calculation methods, zero-fee behavior and demo disclaimer. It is not yet wired into a cargo-registration transaction. Standalone regression assertions and Composer test commands are present; PHP syntax lint, Composer dependency installation, jurisdiction policy tests and fee calculator tests passed in GitHub Actions.
 
-These are initial read endpoints only. Cargo creation, status transitions, journeys, fleet registry, fees, payments, receipts, approvals, audit/notification operations and public reference/tracking endpoints remain unported. No MySQL integration test or live endpoint test has been run.
+These are initial read endpoints only. Cargo creation, status transitions, journeys, fleet registry, fees, payments, receipts, approvals, audit/notification operations and public reference/tracking endpoints remain unported. The converted schema and 13-role seed imported successfully into disposable MySQL 8.0 in GitHub Actions. No API-to-MySQL integration test, live Firebase test or actual Ethio telecom hosting-engine test has been run.
 
 ## Critical parity tests
 
