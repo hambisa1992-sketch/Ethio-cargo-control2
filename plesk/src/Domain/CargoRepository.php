@@ -56,7 +56,7 @@ final class CargoRepository
                   AND (
                     actor_driver.driver_user_uid = :driver_uid
                     OR (
-                      :driver_phone <> \'\'
+                      :driver_phone_check <> \'\'
                       AND CASE
                         WHEN LEFT(REPLACE(REPLACE(actor_driver.phone, \' \', \'\'), \'-\', \'\'), 1) = \'0\'
                          AND CHAR_LENGTH(REPLACE(REPLACE(actor_driver.phone, \' \', \'\'), \'-\', \'\')) = 10
@@ -67,7 +67,7 @@ final class CargoRepository
                   )
             )';
             $params['driver_uid'] = $actor->uid;
-            $params['driver_phone'] = $this->normalizePhone($actor->phone);
+            $params['driver_phone_check'] = $this->normalizePhone($actor->phone);\n            $params['driver_phone_match'] = $this->normalizePhone($actor->phone);
         } elseif ($actor->roleCode === 'TRANSPORT_OPERATOR') {
             $where[] = 'EXISTS (
                 SELECT 1
@@ -77,7 +77,7 @@ final class CargoRepository
                   AND (
                     actor_operator.owner_user_uid = :operator_uid
                     OR (
-                      :operator_phone <> \'\'
+                      :operator_phone_check <> \'\'
                       AND CASE
                         WHEN LEFT(REPLACE(REPLACE(actor_operator.phone, \' \', \'\'), \'-\', \'\'), 1) = \'0\'
                          AND CHAR_LENGTH(REPLACE(REPLACE(actor_operator.phone, \' \', \'\'), \'-\', \'\')) = 10
@@ -88,7 +88,7 @@ final class CargoRepository
                   )
             )';
             $params['operator_uid'] = $actor->uid;
-            $params['operator_phone'] = $this->normalizePhone($actor->phone);
+            $params['operator_phone_check'] = $this->normalizePhone($actor->phone);\n            $params['operator_phone_match'] = $this->normalizePhone($actor->phone);
         } else {
             return [];
         }
