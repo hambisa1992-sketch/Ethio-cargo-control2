@@ -70,7 +70,7 @@ Shared hosting is not a VPS. Do not assume Node.js, PostgreSQL, SSH, queue worke
 - [ ] Provider environment verified.
 - [ ] Complete MySQL schema and migration generated from the authoritative PostgreSQL schema.
 - [ ] Apply and test jurisdiction policy across all protected operational endpoints; the geography routes are the first domain lookups, not full application parity.
-- [ ] Port PHP API endpoints and remaining domain/business rules.
+- [ ] Port remaining PHP API endpoints and domain/business rules; cargo creation, status transitions, fee/payment workflows and journey operations are not yet ported.
 - [ ] Execute PHP lint, Composer dependency installation, Firebase verification and MySQL integration tests.
 - [ ] Expand automated security, all-role RBAC, financial and privacy tests.
 - [ ] PostgreSQL export and MySQL import rehearsal.
