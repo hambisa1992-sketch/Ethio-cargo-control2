@@ -39,18 +39,29 @@ $geographyHandler = static function (string $resource): void {
             'checkpoints' => $repository->checkpoints($actor),
             default => [],
         };
-        JsonResponse::send([$resource === 'loading-stations' ? 'loadingStations' : $resource => $rows]);
+        $responseKey = $resource === 'loading-stations' ? 'loadingStations' : $resource;
+        JsonResponse::send([$responseKey => $rows]);
     } catch (Throwable $error) {
         error_log('Geography endpoint failed (' . $resource . '): ' . get_class($error));
         JsonResponse::send(['ok' => false, 'error' => 'geography_service_unavailable'], 500);
     }
 };
 
-$router->get('/api/regions', static fn (): mixed => $geographyHandler('regions'));
-$router->get('/api/zones', static fn (): mixed => $geographyHandler('zones'));
-$router->get('/api/woredas', static fn (): mixed => $geographyHandler('woredas'));
-$router->get('/api/loading-stations', static fn (): mixed => $geographyHandler('loading-stations'));
-$router->get('/api/checkpoints', static fn (): mixed => $geographyHandler('checkpoints'));
+$router->get('/api/regions', static function () use ($geographyHandler): void {
+    $geographyHandler('regions');
+});
+$router->get('/api/zones', static function () use ($geographyHandler): void {
+    $geographyHandler('zones');
+});
+$router->get('/api/woredas', static function () use ($geographyHandler): void {
+    $geographyHandler('woredas');
+});
+$router->get('/api/loading-stations', static function () use ($geographyHandler): void {
+    $geographyHandler('loading-stations');
+});
+$router->get('/api/checkpoints', static function () use ($geographyHandler): void {
+    $geographyHandler('checkpoints');
+});
 
 $router->get('/api/health', static function (): void {
     JsonResponse::send([
