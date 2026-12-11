@@ -65,11 +65,11 @@ Shared hosting is not a VPS. Do not assume Node.js, PostgreSQL, SSH, queue worke
 - [x] Firebase Admin token-verification adapter and Bearer-token parsing foundation added.
 - [x] Database-backed Firebase UID lookup and least-privilege CARGO_OWNER provisioning added.
 - [x] Database role permissions, account status and assigned jurisdiction loaded into an authenticated actor.
-- [x] Jurisdiction policy helpers ported for region, cargo, journey, payment and tariff decisions.
+- [x] Jurisdiction policy helpers ported for region, cargo, journey, payment and tariff decisions.\n- [x] Initial protected GET /api/me route wired through Firebase verification and MySQL-backed actor resolution.
 - [x] Initial standalone regression assertions added for key positive and negative authorization cases.
 - [ ] Provider environment verified.
 - [ ] Complete MySQL schema and migration generated from the authoritative PostgreSQL schema.
-- [ ] Wire authentication and policy checks into the PHP router and endpoint handlers.
+- [ ] Apply jurisdiction policy and SQL scoping to each protected endpoint; the current /api/me route is the first authenticated route only.
 - [ ] Port PHP API endpoints and remaining domain/business rules.
 - [ ] Execute PHP lint, Composer dependency installation, Firebase verification and MySQL integration tests.
 - [ ] Expand automated security, all-role RBAC, financial and privacy tests.
