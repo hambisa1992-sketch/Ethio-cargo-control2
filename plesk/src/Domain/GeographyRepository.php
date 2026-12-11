@@ -93,7 +93,7 @@ final class GeographyRepository
 
     public function stations(AuthenticatedActor $actor, ?int $regionId, ?int $woredaId): array
     {
-        $sql = 'SELECT id, code, name, region_id, zone_id, woreda_id, address, latitude, longitude FROM loading_stations WHERE status = \'ACTIVE\' AND is_demo = 0';
+        $sql = 'SELECT id, code, name, region_id, zone_id, woreda_id, address, latitude, longitude FROM loading_stations WHERE status = \'ACTIVE\'';
         $params = [];
         if ($this->isFederal($actor)) {
             if ($regionId !== null) {
