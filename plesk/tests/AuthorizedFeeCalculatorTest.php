@@ -30,8 +30,8 @@ $base = [
 ];
 
 $fee = AuthorizedFeeCalculator::calculate(200, 2, 10, 4, [
-    $base + ['id' => 1, 'code' => 'NATIONAL'],
-    $base + ['id' => 2, 'code' => 'UNAPPROVED', 'approval_status' => 'DRAFT', 'rate_etb' => '99.00'],
+    array_replace($base, ['id' => 1, 'code' => 'NATIONAL']),
+    array_replace($base, ['id' => 2, 'code' => 'UNAPPROVED', 'approval_status' => 'DRAFT', 'rate_etb' => '99.00']),
 ], $now);
 feeExpect($fee['applicableFeeEtb'] === 100.0, 'approved per-kg schedule calculates amount');
 feeExpect($fee['feeScheduleId'] === 1, 'unapproved schedule is ignored');
@@ -43,7 +43,7 @@ $regional['code'] = 'REGIONAL-CATEGORY';
 $regional['region_id'] = 4;
 $regional['cargo_category_id'] = 10;
 $regional['rate_etb'] = '0.75';
-$fee = AuthorizedFeeCalculator::calculate(200, 2, 10, 4, [$base + ['id' => 1, 'code' => 'NATIONAL'], $regional], $now);
+$fee = AuthorizedFeeCalculator::calculate(200, 2, 10, 4, [array_replace($base, ['id' => 1, 'code' => 'NATIONAL']), $regional], $now);
 feeExpect($fee['feeScheduleId'] === 3, 'more specific region and category schedule takes priority');
 feeExpect($fee['applicableFeeEtb'] === 150.0, 'specific schedule rate is applied');
 
