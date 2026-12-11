@@ -67,7 +67,8 @@ final class CargoRepository
                   )
             )';
             $params['driver_uid'] = $actor->uid;
-            $params['driver_phone_check'] = $this->normalizePhone($actor->phone);\n            $params['driver_phone_match'] = $this->normalizePhone($actor->phone);
+            $params['driver_phone_check'] = $this->normalizePhone($actor->phone);
+            $params['driver_phone_match'] = $this->normalizePhone($actor->phone);
         } elseif ($actor->roleCode === 'TRANSPORT_OPERATOR') {
             $where[] = 'EXISTS (
                 SELECT 1
@@ -88,7 +89,8 @@ final class CargoRepository
                   )
             )';
             $params['operator_uid'] = $actor->uid;
-            $params['operator_phone_check'] = $this->normalizePhone($actor->phone);\n            $params['operator_phone_match'] = $this->normalizePhone($actor->phone);
+            $params['operator_phone_check'] = $this->normalizePhone($actor->phone);
+            $params['operator_phone_match'] = $this->normalizePhone($actor->phone);
         } else {
             return [];
         }
