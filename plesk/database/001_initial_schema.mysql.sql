@@ -522,9 +522,9 @@ ALTER TABLE `journeys` ADD CONSTRAINT `journeys_origin_station_id_loading_statio
 ALTER TABLE `journeys` ADD CONSTRAINT `journeys_destination_region_id_regions_id_fk` FOREIGN KEY (`destination_region_id`) REFERENCES `regions`(`id`) ON DELETE RESTRICT;
 ALTER TABLE `journeys` ADD CONSTRAINT `journeys_destination_woreda_id_woredas_id_fk` FOREIGN KEY (`destination_woreda_id`) REFERENCES `woredas`(`id`) ON DELETE RESTRICT;
 ALTER TABLE `loading_activity_events` ADD CONSTRAINT `loading_activity_events_station_id_loading_stations_id_fk` FOREIGN KEY (`station_id`) REFERENCES `loading_stations`(`id`) ON DELETE RESTRICT;
-ALTER TABLE `loading_activity_events` ADD CONSTRAINT `loading_activity_events_loading_point_id_loading_point_details_id_fk` FOREIGN KEY (`loading_point_id`) REFERENCES `loading_point_details`(`id`) ON DELETE RESTRICT;
+ALTER TABLE `loading_activity_events` ADD CONSTRAINT `fk_lae_loading_point` FOREIGN KEY (`loading_point_id`) REFERENCES `loading_point_details`(`id`) ON DELETE RESTRICT;
 ALTER TABLE `loading_activity_events` ADD CONSTRAINT `loading_activity_events_vehicle_id_vehicles_id_fk` FOREIGN KEY (`vehicle_id`) REFERENCES `vehicles`(`id`) ON DELETE RESTRICT;
-ALTER TABLE `loading_activity_events` ADD CONSTRAINT `loading_activity_events_assignment_id_vehicle_destination_assignments_id_fk` FOREIGN KEY (`assignment_id`) REFERENCES `vehicle_destination_assignments`(`id`) ON DELETE RESTRICT;
+ALTER TABLE `loading_activity_events` ADD CONSTRAINT `fk_lae_assignment` FOREIGN KEY (`assignment_id`) REFERENCES `vehicle_destination_assignments`(`id`) ON DELETE RESTRICT;
 ALTER TABLE `loading_point_details` ADD CONSTRAINT `loading_point_details_station_id_loading_stations_id_fk` FOREIGN KEY (`station_id`) REFERENCES `loading_stations`(`id`) ON DELETE RESTRICT;
 ALTER TABLE `loading_point_details` ADD CONSTRAINT `loading_point_details_region_id_regions_id_fk` FOREIGN KEY (`region_id`) REFERENCES `regions`(`id`) ON DELETE RESTRICT;
 ALTER TABLE `loading_point_details` ADD CONSTRAINT `loading_point_details_zone_id_zones_id_fk` FOREIGN KEY (`zone_id`) REFERENCES `zones`(`id`) ON DELETE RESTRICT;
@@ -537,8 +537,8 @@ ALTER TABLE `payments` ADD CONSTRAINT `payments_fee_schedule_id_fee_schedules_id
 ALTER TABLE `transport_operators` ADD CONSTRAINT `transport_operators_region_id_regions_id_fk` FOREIGN KEY (`region_id`) REFERENCES `regions`(`id`) ON DELETE RESTRICT;
 ALTER TABLE `users` ADD CONSTRAINT `users_role_code_roles_code_fk` FOREIGN KEY (`role_code`) REFERENCES `roles`(`code`) ON DELETE RESTRICT;
 ALTER TABLE `vehicle_destination_assignments` ADD CONSTRAINT `vehicle_destination_assignments_vehicle_id_vehicles_id_fk` FOREIGN KEY (`vehicle_id`) REFERENCES `vehicles`(`id`) ON DELETE RESTRICT;
-ALTER TABLE `vehicle_destination_assignments` ADD CONSTRAINT `vehicle_destination_assignments_destination_id_freight_destinations_id_fk` FOREIGN KEY (`destination_id`) REFERENCES `freight_destinations`(`id`) ON DELETE RESTRICT;
-ALTER TABLE `vehicle_destination_assignments` ADD CONSTRAINT `vehicle_destination_assignments_loading_station_id_loading_stations_id_fk` FOREIGN KEY (`loading_station_id`) REFERENCES `loading_stations`(`id`) ON DELETE RESTRICT;
+ALTER TABLE `vehicle_destination_assignments` ADD CONSTRAINT `fk_vda_destination` FOREIGN KEY (`destination_id`) REFERENCES `freight_destinations`(`id`) ON DELETE RESTRICT;
+ALTER TABLE `vehicle_destination_assignments` ADD CONSTRAINT `fk_vda_station` FOREIGN KEY (`loading_station_id`) REFERENCES `loading_stations`(`id`) ON DELETE RESTRICT;
 ALTER TABLE `vehicle_destination_assignments` ADD CONSTRAINT `vehicle_destination_assignments_journey_id_journeys_id_fk` FOREIGN KEY (`journey_id`) REFERENCES `journeys`(`id`) ON DELETE RESTRICT;
 ALTER TABLE `vehicle_location_events` ADD CONSTRAINT `vehicle_location_events_journey_id_journeys_id_fk` FOREIGN KEY (`journey_id`) REFERENCES `journeys`(`id`) ON DELETE RESTRICT;
 ALTER TABLE `vehicle_location_events` ADD CONSTRAINT `vehicle_location_events_vehicle_id_vehicles_id_fk` FOREIGN KEY (`vehicle_id`) REFERENCES `vehicles`(`id`) ON DELETE RESTRICT;
