@@ -1,0 +1,21 @@
+{
+  "name": "ethio-cargo-control/plesk-api",
+  "description": "PHP REST API migration target for ETHIO CARGO CONTROL",
+  "type": "project",
+  "require": {
+    "php": "^8.2",
+    "ext-json": "*",
+    "ext-pdo": "*",
+    "ext-pdo_mysql": "*",
+    "kreait/firebase-php": "^7.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "EthioCargo\\": "src/"
+    }
+  },
+  "config": {
+    "optimize-autoloader": true,
+    "sort-packages": true
+  }
+}
