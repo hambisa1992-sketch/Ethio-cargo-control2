@@ -292,7 +292,7 @@ export const CargoModule: React.FC<{
 
   const openQrForRow = async (row: CargoMovementRow) => {
     try {
-      const res = await apiFetch<{ dataUrl: string }>(`/api/qr?value=${encodeURIComponent(row.cargoMovementId)}`);
+      const res = await apiFetch<{ dataUrl: string }>(`/api/qr?value=${encodeURIComponent(row.qrToken)}`);
       setQrModal({
         code: row.cargoMovementId,
         qrDataUrl: res.dataUrl,

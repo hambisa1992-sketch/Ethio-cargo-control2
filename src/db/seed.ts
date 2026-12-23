@@ -1,3 +1,4 @@
+import { demoDataEnabled } from '../lib/production.ts';
 import { eq, sql } from 'drizzle-orm';
 import { db } from '../db/index.ts';
 import {
@@ -155,7 +156,7 @@ async function runBootstrap(): Promise<void> {
   const existingRegions = await db.select().from(regions).limit(1);
   if (existingRegions.length === 0) {
     await seedReferenceGeographyAndCategories();
-    await seedDemoDataInternal();
+    if (demoDataEnabled()) await seedDemoDataInternal();
   }
   await ensureMercatoReferenceData();
   await ensureDestinationAndMercatoMappingSeed();
@@ -886,7 +887,7 @@ async function ensureDestinationAndMercatoMappingSeed(): Promise<void> {
 
   // 4. Seed Demo Truck Assignments for Asosa and Dire Dawa (strictly flagged isDemo = true)
   const existingAssignments = await db.select({ id: vehicleDestinationAssignments.id }).from(vehicleDestinationAssignments).limit(1);
-  if (existingAssignments.length === 0) {
+  if (demoDataEnabled() && existingAssignments.length === 0) {
     const allDest = await db.select().from(freightDestinations);
     const destBySlug = Object.fromEntries(allDest.map((d) => [d.slug, d]));
 
