@@ -35,6 +35,8 @@ import {
   zones,
 } from '../db/schema.ts';
 import { ensureBootstrapData, resetDemoData } from '../db/seed.ts';
+import { bootstrapConfigured, demoDataEnabled } from '../lib/production.ts';
+import { limitPublicTracking } from '../lib/tracking.ts';
 import {
   buildDuplicateSignature,
   calculateAuthorizedFee,
@@ -186,6 +188,24 @@ async function allocateSequentialCode(tx: DbTransaction, kind: 'CARGO' | 'JOURNE
 // ============================================================
 // HEALTH & PUBLIC ENDPOINTS
 // ============================================================
+
+// Rate limit every anonymous public endpoint.
+apiRouter.use('/public', (req: Request, res: Response, next) => {
+  if (!checkRateLimit('public-all', req.ip || 'unknown', 300)) {
+    return res.status(429).json({ error: 'Too many requests. Please wait a minute.' });
+  }
+  next();
+});
+
+apiRouter.get('/ready', async (_req: Request, res: Response) => {
+  try {
+    await db.execute(sql`SELECT 1`);
+    res.json({ status: 'ready' });
+  } catch (err) {
+    console.error('Readiness check failed:', err);
+    res.status(503).json({ status: 'database_unavailable' });
+  }
+});
 
 apiRouter.get('/health', (_req: Request, res: Response) => {
   res.json({ status: 'ok', service: 'ETHIO CARGO CONTROL', timestamp: new Date().toISOString() });
@@ -614,7 +634,9 @@ apiRouter.get('/public/mercato-map', async (req: Request, res: Response) => {
       });
 
     const mercatoCheckpoints = chkRows.filter(
-      (c) => c.code.includes('MERCATO') || (regAA && c.regionId === regAA.id)
+      (c) =>
+        c.status === 'ACTIVE' &&
+        (c.code.includes('MERCATO') || (regAA && c.regionId === regAA.id))
     );
 
     res.json({
@@ -889,7 +911,8 @@ apiRouter.get('/public/track/:code', async (req: Request, res: Response) => {
     });
 
     const qrDataUrl = await QRCode.toDataURL(cargo.cargoMovementId, { width: 180, margin: 1 });
-    res.json({ tracking: sanitized, qrDataUrl });
+    // Shipment numbers are sequential and guessable: only the secret QR code reveals details.
+    res.json({ tracking: limitPublicTracking(sanitized, code, cargo.qrToken), qrDataUrl });
   } catch (err) {
     console.error('Public tracking error:', err);
     res.status(500).json({ error: 'Unable to retrieve tracking details right now.' });
@@ -955,6 +978,12 @@ apiRouter.post('/admin/bootstrap', requireAuth, async (req: AuthRequest, res: Re
 
     const envSecret = (process.env.ECC_BOOTSTRAP_ADMIN_SECRET || '').trim();
     const envEmail = (process.env.ECC_BOOTSTRAP_ADMIN_EMAIL || '').trim().toLowerCase();
+
+    if (!bootstrapConfigured()) {
+      return res.status(503).json({
+        error: 'Administrator setup is locked. Set ECC_BOOTSTRAP_ADMIN_EMAIL or ECC_BOOTSTRAP_ADMIN_SECRET on the server.',
+      });
+    }
 
     if (envEmail && actor.email.toLowerCase() !== envEmail) {
       return res.status(403).json({
@@ -1735,7 +1764,7 @@ apiRouter.post(
         }
 
         const cargoMovementId = await allocateSequentialCode(tx, 'CARGO');
-        const qrToken = `QR-${cargoMovementId}-${crypto.randomBytes(3).toString('hex').toUpperCase()}`;
+        const qrToken = `QR-${cargoMovementId}-${crypto.randomBytes(12).toString('hex').toUpperCase()}`;
 
         const [movement] = await tx
           .insert(cargoMovements)
@@ -1810,7 +1839,7 @@ apiRouter.post(
         entityCode: created.cargoMovementId,
       });
 
-      const qrDataUrl = await QRCode.toDataURL(created.cargoMovementId, { width: 200, margin: 1 });
+      const qrDataUrl = await QRCode.toDataURL(created.qrToken, { width: 200, margin: 1 });
       res.status(201).json({ cargo: created, feeCalculation: feeCalc, qrDataUrl });
     } catch (err) {
       console.error('Cargo registration error:', err);
@@ -3135,7 +3164,7 @@ apiRouter.post('/payments', requireAuth, async (req: AuthRequest, res: Response)
           currency: 'ETB',
           paymentMethod,
           paymentProvider,
-          environmentMode: 'DEMO_ENVIRONMENT',
+          environmentMode: cargo.isDemo ? 'DEMO_ENVIRONMENT' : 'MANUAL_VERIFICATION',
           status: 'SUBMITTED',
           verificationReference,
           isDemo: cargo.isDemo,
@@ -3227,6 +3256,16 @@ apiRouter.post(
       const [owner] = await db.select().from(cargoOwners).where(eq(cargoOwners.id, cargo.cargoOwnerId)).limit(1);
 
       const result = await db.transaction(async (tx) => {
+        if (outcome === 'VERIFIED') {
+          await tx.execute(sql`SELECT pg_advisory_xact_lock(hashtext(${bankRef}))`);
+          const [reused] = await tx
+            .select({ id: payments.id })
+            .from(payments)
+            .where(and(eq(payments.verificationReference, bankRef), eq(payments.status, 'VERIFIED'), ne(payments.id, paymentId)))
+            .limit(1);
+          if (reused) return 'DUPLICATE_REFERENCE' as const;
+        }
+
         const updatedRows = await tx
           .update(payments)
           .set({
@@ -3276,6 +3315,9 @@ apiRouter.post(
         return { updatedPayment, receipt };
       });
 
+      if (result === 'DUPLICATE_REFERENCE') {
+        return res.status(409).json({ error: 'This bank reference has already verified another payment.' });
+      }
       if (!result) {
         return res.status(409).json({ error: 'Payment was already processed concurrently.' });
       }
@@ -4587,6 +4629,9 @@ apiRouter.get('/reports/export', requireAuth, requirePermissions('EXPORT'), asyn
 apiRouter.post('/demo/reset', requireAuth, requireRoles('FEDERAL_SUPER_ADMIN'), async (req: AuthRequest, res: Response) => {
   try {
     const actor = req.actor!;
+    if (!demoDataEnabled()) {
+      return res.status(403).json({ error: 'Demonstration reset is disabled on the live system.' });
+    }
     await resetDemoData();
     await recordAuditEvent({
       actor,

@@ -42,6 +42,7 @@ interface PublicTrackingResult {
     deliveryConfirmedAt: string | null;
     registeredAt: string;
     isDemo: boolean;
+    detailsHidden: boolean;
   };
   qrDataUrl: string;
 }
@@ -428,7 +429,19 @@ export const PublicPortal: React.FC<{
                 </div>
               )}
 
-              {trackingResult && (
+              {trackingResult?.tracking.detailsHidden && (
+                <div className="mt-8 border-t border-slate-200 pt-8 text-sm text-slate-900">
+                  <div className="font-mono-data font-semibold">{trackingResult.tracking.cargoMovementId}</div>
+                  <div className="mt-2">Status: {trackingResult.tracking.registrationStatus}</div>
+                  <div>From: {trackingResult.tracking.origin}</div>
+                  <div>To: {trackingResult.tracking.destination}</div>
+                  <p className="mt-3 text-xs text-slate-500">
+                    For full details, scan the shipment QR code and enter the code it contains (it starts with QR-).
+                  </p>
+                </div>
+              )}
+
+              {trackingResult && !trackingResult.tracking.detailsHidden && (
                 <div className="mt-8 border-t border-slate-200 pt-8">
                   <div className="flex flex-wrap items-start justify-between gap-6">
                     <div>

@@ -27,6 +27,7 @@ import {
   X,
 } from 'lucide-react';
 import { apiFetch } from '../lib/api';
+import { nearestPoint } from '../lib/geo';
 import { formatEthiopianDateHint, LangCode, TRANSLATIONS } from '../i18n/translations';
 import {
   FreightDestinationItem,
@@ -305,6 +306,23 @@ export const PublicDiscoveryView: React.FC<{
   const [refreshingVehicleId, setRefreshingVehicleId] = useState<number | null>(null);
 
   const searchWrapRef = useRef<HTMLDivElement | null>(null);
+  const [nearMessage, setNearMessage] = useState<string | null>(null);
+
+  // The visitor's position stays in the browser and is never sent to the server.
+  const findNearestPoint = () => {
+    if (!navigator.geolocation) return setNearMessage('Location is not supported on this device.');
+    setNearMessage('Finding your location…');
+    navigator.geolocation.getCurrentPosition(
+      ({ coords }) => {
+        const best = nearestPoint(coords, mercatoData?.points ?? []);
+        if (!best) return setNearMessage('No verified loading point is available yet.');
+        setNearMessage(`Nearest verified point: ${best.name}, about ${best.km.toFixed(1)} km away (straight line).`);
+        jumpTo(best.latitude, best.longitude, 16, true);
+      },
+      () => setNearMessage('Location permission was not given or your position is unavailable.'),
+      { timeout: 10000 }
+    );
+  };
 
   useEffect(() => {
     const handleOutside = (e: MouseEvent) => {
@@ -1093,6 +1111,18 @@ export const PublicDiscoveryView: React.FC<{
                   >
                     Mercato Freight Zone
                   </button>
+                  <button
+                    type="button"
+                    onClick={findNearestPoint}
+                    className="px-2.5 py-1 text-xs font-semibold bg-white border border-slate-300 text-slate-800 rounded hover:bg-slate-100"
+                  >
+                    Near me
+                  </button>
+                  {nearMessage && (
+                    <span role="status" className="text-xs text-slate-700">
+                      {nearMessage}
+                    </span>
+                  )}
                   <label className="inline-flex items-center gap-1.5 text-xs text-slate-700 ml-1 cursor-pointer">
                     <input
                       type="checkbox"
